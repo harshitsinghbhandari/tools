@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Flux — Timer</title>
+  <title>Flux: Timer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../shared/base.css">
   <audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
   <style>
@@ -17,12 +17,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    :root {
-      --accent: var(--accent-green);
-      --accent-dim: #00cc6a;
-      --warning: #ff6b35;
     }
 
     html, body {
@@ -50,24 +44,10 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+        linear-gradient(var(--surface) 1px, transparent 1px),
+        linear-gradient(90deg, var(--surface) 1px, transparent 1px);
       background-size: 40px 40px;
       pointer-events: none;
-    }
-
-    /* Gradient orb */
-    body::after {
-      content: '';
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
     }
 
     /* Top bar */
@@ -89,8 +69,8 @@
     .brand-icon {
       width: 32px;
       height: 32px;
-      border: 2px solid var(--accent);
-      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -101,14 +81,8 @@
       content: '';
       width: 8px;
       height: 8px;
-      background: var(--accent);
+      background: var(--text);
       border-radius: 50%;
-      animation: pulse-glow 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 8px var(--accent); }
-      50% { box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent); }
     }
 
     .brand-text {
@@ -126,9 +100,9 @@
     .icon-btn {
       width: 40px;
       height: 40px;
-      background: var(--surface);
+      background: transparent;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -138,13 +112,14 @@
     }
 
     .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text);
     }
 
     .icon-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--text);
+      border-color: var(--text);
       color: var(--bg);
     }
 
@@ -164,9 +139,9 @@
 
     .preset {
       flex: 1;
-      background: var(--surface);
+      background: transparent;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       padding: 14px 8px;
       font-family: var(--font-mono);
       font-size: 12px;
@@ -185,15 +160,15 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
-      background: var(--accent);
+      height: 1px;
+      background: var(--text);
       transform: scaleX(0);
       transition: transform var(--transition);
     }
 
     .preset.active {
       color: var(--text);
-      border-color: var(--accent);
+      border-color: var(--border-strong);
       background: var(--surface-2);
     }
 
@@ -202,7 +177,8 @@
     }
 
     .preset:hover:not(.active) {
-      border-color: var(--text-dim);
+      background: var(--surface);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
@@ -218,7 +194,7 @@
     }
 
     .preset.active span {
-      color: var(--accent-dim);
+      color: var(--text);
     }
 
     /* Timer display */
@@ -281,7 +257,6 @@
       outline: none;
       position: relative;
       z-index: 10;
-      text-shadow: 0 0 60px rgba(255,255,255,0.1);
       font-variant-numeric: tabular-nums;
     }
 
@@ -290,7 +265,7 @@
     }
 
     .timer.done {
-      color: var(--warning);
+      color: var(--danger);
       animation: flash 1s ease-in-out infinite;
     }
 
@@ -310,28 +285,19 @@
     .progress-track {
       width: 100%;
       height: 4px;
-      background: var(--surface);
-      border-radius: 2px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
       overflow: hidden;
       position: relative;
     }
 
-    .progress-track::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-    }
-
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-dim));
-      border-radius: 2px;
+      background: var(--text);
+      border-radius: var(--radius-pill);
       width: 100%;
       transform-origin: left;
       transition: transform 0.5s linear;
-      box-shadow: 0 0 20px var(--accent);
     }
 
     .progress-info {
@@ -350,11 +316,11 @@
     }
 
     .label.active {
-      color: var(--accent);
+      color: var(--text);
     }
 
     .label.done-label {
-      color: var(--warning);
+      color: var(--danger);
     }
 
     /* PiP overlay */
@@ -392,7 +358,7 @@
       width: 100%;
       height: 56px;
       border-radius: var(--radius);
-      border: none;
+      border: 1px solid transparent;
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 500;
@@ -404,41 +370,32 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity var(--transition);
-    }
-
-    .btn:hover::before {
-      opacity: 1;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
+    /* Primary */
     .btn-start {
-      background: var(--accent);
+      background: var(--text);
+      border-color: var(--text);
       color: var(--bg);
-      box-shadow: 0 4px 24px rgba(0,255,136,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
     }
 
     .btn-start:hover {
-      background: var(--accent-dim);
+      opacity: 0.85;
     }
 
+    /* Secondary */
     .btn-pause {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-pause:hover {
       background: var(--surface-2);
-      color: var(--accent);
-      border: 1px solid var(--accent);
     }
 
     .btn-reset {
@@ -446,11 +403,12 @@
       color: var(--text-dim);
       height: 44px;
       font-size: 11px;
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
     .btn-reset:hover {
-      border-color: var(--text-dim);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
@@ -462,9 +420,8 @@
     }
 
     .dot-run {
-      background: var(--accent);
+      background: var(--text);
       animation: blink 1s step-start infinite;
-      box-shadow: 0 0 12px var(--accent);
     }
 
     @keyframes blink {
@@ -472,12 +429,7 @@
     }
 
     /* Focus mode */
-    body.focus-mode {
-      background: var(--bg-deep);
-    }
-
-    body.focus-mode::before,
-    body.focus-mode::after {
+    body.focus-mode::before {
       display: none;
     }
 
@@ -500,8 +452,6 @@
 
     body.focus-mode .timer {
       font-size: clamp(80px, 25vw, 180px);
-      color: #fff;
-      text-shadow: 0 0 100px rgba(0,255,136,0.3);
     }
 
     /* Responsive */
@@ -529,7 +479,6 @@
 </head>
 
 <body>
-  <div class="mobile-block">I don't want you using this on the phone</div>
   <div class="top-bar">
     <div class="brand">
       <div class="brand-icon"></div>
@@ -788,10 +737,8 @@
 
         const pipStyle = document.createElement('style');
         pipStyle.textContent = `
-          body { padding: 0 !important; display: flex !important; align-items: center; justify-content: center; background: var(--bg-deep); }
-          body::before, body::after { display: none; }
-          .mobile-block { display: none !important; }
-          body > .timer-wrap { display: flex !important; }
+          body { padding: 0 !important; display: flex !important; align-items: center; justify-content: center; }
+          body::before { display: none; }
           .timer-wrap { width: 100%; height: 100%; padding: 20px; }
           .timer { font-size: clamp(40px, 20vw, 120px); }
           .timer-ring::before, .timer-ring::after { display: none; }
