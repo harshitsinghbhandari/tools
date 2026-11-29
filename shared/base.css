@@ -1,44 +1,62 @@
 /*
   Shared design tokens and components for the tools suite.
-  Every page links this after its Google Fonts <link> and before its own
-  <style> block. Pages with a .mobile-block div (or that otherwise use
-  accent-dependent components) set their own --accent from the accent
-  tokens below.
+  Every page links this after its Google Fonts <link> (Geist and Geist Mono)
+  and before its own <style> block, and styles itself only through these
+  tokens.
 
-  Dark mode strategy: the landing page, Cue, and the timer are permanently
-  dark by design. Ink (markdown-render) themes itself via
-  html[data-theme="light"|"dark"], set before first paint from localStorage
-  key "ink-theme" with a prefers-color-scheme fallback. If any other tool
-  ever grows a second theme, reuse that mechanism.
+  Theme: Vercel style monochrome (Geist design language). Black and white
+  only, no per tool accents, no glows or colored gradients. Thin 1px borders,
+  small radii, subtle hover states. Primary buttons use --text as the fill
+  with --bg as the label (white on black in dark, black on white in light);
+  secondary buttons are transparent with a 1px border. --danger is the one
+  non neutral color and is reserved for errors and destructive actions.
+
+  Dark mode strategy: dark is the default palette (:root). The landing page,
+  Cue, and the timer are permanently dark. Ink (markdown-render) themes
+  itself via html[data-theme="light"|"dark"], set before first paint from
+  localStorage key "ink-theme" with a prefers-color-scheme fallback; the
+  light palette lives here so any other tool that grows a second theme can
+  reuse the same mechanism.
 */
 
 :root {
-  /* Neutrals (dark shell) */
-  --bg: #08080a;
-  --surface: #111114;
-  --surface-2: #1a1a1f;
-  --border: #222228;
-  --border-strong: #33333c;
-  --text: #ffffff;
-  --text-dim: #888890;
-  --bg-deep: #000000; /* intentional true black: timer PiP and focus mode */
+  color-scheme: dark;
 
-  /* Per-tool accents, matching the landing page's card system */
-  --accent-green: #00ff88;  /* timer */
-  --accent-rust: #c45c3e;   /* ink */
-  --accent-purple: #a06cff; /* cue */
+  /* Neutrals (Vercel dark) */
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #111111;
+  --border: #1f1f1f;
+  --border-strong: #333333;
+  --text: #ededed;
+  --text-dim: #a1a1a1;
+  --danger: #e5484d;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 
-  /* Suite chrome typography (pages load the fonts themselves) */
-  --font-display: 'Syne', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  /* Typography (pages load the fonts themselves) */
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
   /* Radii */
-  --radius-sm: 8px;
-  --radius: 16px;
-  --radius-pill: 100px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-pill: 9999px;
 
   /* Motion */
-  --transition: 0.2s ease;
+  --transition: 0.15s ease;
+}
+
+/* Vercel light, opted into with html[data-theme="light"] */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f2f2f2;
+  --border: #eaeaea;
+  --border-strong: #d4d4d4;
+  --text: #000000;
+  --text-dim: #666666;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 /* Scrollbars */
@@ -54,40 +72,4 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-strong);
-}
-
-/* "Not on the phone" overlay; pages include
-   <div class="mobile-block">I don't want you using this on the phone</div> */
-.mobile-block { display: none; }
-@media (max-width: 600px) {
-  .mobile-block {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    color: var(--text);
-    padding: 40px 28px;
-    text-align: center;
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-  }
-  .mobile-block::after {
-    content: '';
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 16px var(--accent);
-  }
-  .mobile-block ~ * { display: none !important; }
 }
